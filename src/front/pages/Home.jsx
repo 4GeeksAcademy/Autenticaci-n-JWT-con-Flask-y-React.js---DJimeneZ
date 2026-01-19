@@ -1,5 +1,5 @@
 import React, { useEffect } from "react"
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
+
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 
 export const Home = () => {
@@ -15,7 +15,7 @@ export const Home = () => {
 			const response = await fetch(backendUrl + "/api/hello")
 			const data = await response.json()
 
-			if (response.ok) dispatch({ type: "set_hello", payload: data.message })
+			if (response.ok) dispatch({ type: "set_welcome", payload: data.message })
 
 			return data
 
@@ -28,16 +28,18 @@ export const Home = () => {
 
 	}
 
+	const signup = () => {
+    fetch('https://glorious-meme-77v6wvrpqrq3w4r5-3001.app.github.dev/api/users')
+}  
+
 	useEffect(() => {
 		loadMessage()
 	}, [])
 
 	return (
 		<div className="text-center mt-5">
-			<h1 className="display-4">Hello Rigo!!</h1>
-			<p className="lead">
-				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
-			</p>
+			<h1 className="display-4"></h1>
+	        <img src="https://i.blogs.es/2fa420/joaquin-phoenix/1200_800.webp" width="100%" alt="The Flash Homepage" />
 			<div className="alert alert-info">
 				{store.message ? (
 					<span>{store.message}</span>
